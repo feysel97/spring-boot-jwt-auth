@@ -16,7 +16,7 @@ public class AdminController {
     private final AuthService authService;
 
     @PatchMapping("/users/{id}/role")
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')") // Restricts access to ADMINs only
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public ResponseEntity<String> updateUserRole(
             @PathVariable Long id,
             @Valid @RequestBody UpdateRoleRequest request) {

@@ -175,7 +175,6 @@ public class AuthService {
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         if (!passwordEncoder.matches(request.oldPassword(), user.getPassword())) {
-            // Throwing a 400 Bad Request if the old password doesn't match
             throw new org.springframework.web.server.ResponseStatusException(
                     org.springframework.http.HttpStatus.BAD_REQUEST,
                     "Incorrect current password."
@@ -185,7 +184,6 @@ public class AuthService {
         user.setPassword(passwordEncoder.encode(request.newPassword()));
         userRepository.save(user);
 
-        // Publish success event for the notification-service
         NotificationEvent event = NotificationEvent.builder()
                 .eventType("PASSWORD_CHANGED")
                 .email(user.getEmail())

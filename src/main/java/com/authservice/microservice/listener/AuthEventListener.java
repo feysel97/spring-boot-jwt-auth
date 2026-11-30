@@ -16,7 +16,6 @@ public class AuthEventListener {
 
     private final UserRepository userRepository;
 
-    // IMPORTANT: auth-service needs its OWN unique queue name!
     @RabbitListener(queues = "auth.account.deactivated.queue")
     @Transactional
     public void handleAccountDeactivation(NotificationEvent event) {

@@ -17,10 +17,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, String>> handleValidationExceptions(MethodArgumentNotValidException ex) {
         ex.printStackTrace();
-        // Grab the very first error message from the validation failures
         String errorMsg = ex.getBindingResult().getFieldErrors().get(0).getDefaultMessage();
 
-        // Package it into the exact {"message": "..."} format Flutter is looking for
         Map<String, String> response = new HashMap<>();
         response.put("message", errorMsg);
 

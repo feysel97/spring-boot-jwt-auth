@@ -13,7 +13,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 @Configuration
 @EnableWebSecurity
-@EnableMethodSecurity // 1. Enables @PreAuthorize annotations on controllers/services
+@EnableMethodSecurity // Enables @PreAuthorize annotations on controllers/services
 @RequiredArgsConstructor
 public class SecurityConfig {
 
